@@ -10,7 +10,7 @@
 <text x="90" y="164" font-size="15" fill="#b9c6e1" font-weight="400" text-anchor="middle">Solved</text>
 <text x="374" y="98" font-size="44" fill="white" font-weight="700" text-anchor="start">2 days</text>
 <text x="374" y="125" font-size="16" fill="#b9c6e1" font-weight="400" text-anchor="start">Current public streak</text>
-<text x="374" y="164" font-size="18" fill="#ffd5ca" font-weight="600" text-anchor="start">Longest · 7 days</text>
+<text x="374" y="164" font-size="18" fill="#ffd5ca" font-weight="600" text-anchor="start">Longest · 13 days</text>
 <text x="374" y="198" font-size="15" fill="#b9c6e1" font-weight="400" text-anchor="start">Updated 25 Dec 2026</text>
 <circle cx="90" cy="137" r="63" fill="none" stroke="#51d9bd" stroke-width="10" pathLength="100" stroke-dasharray="47.952542372881354 52.047457627118646" stroke-dashoffset="0" transform="rotate(-90 90 137)"/>
 <circle cx="184" cy="97" r="4.5" fill="#51d9bd"/>
