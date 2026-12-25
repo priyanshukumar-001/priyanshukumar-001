@@ -1,9 +1,5 @@
 <p align="center">
-  <img src="https://readmes.pages.dev/text/say/Hi%2C%20I%27m%20Priyanshu%20Kumar/typing/gradient/size-48" width="572" alt="Hi, I'm Priyanshu Kumar">
-</p>
-
-<p align="center">
-  <strong>Applied AI &amp; Data Science</strong> &nbsp;·&nbsp; Delhi, India
+  <img src="./assets/night.svg" width="100%" alt="Priyanshu Kumar · Applied AI and Data Science · Delhi, India">
 </p>
 
 <p align="center">
@@ -13,14 +9,18 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/priyanshukumarpvt"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
-  <a href="https://codolio.com/profile/priyanshupvt"><img src="https://img.shields.io/badge/Codolio-6842C2?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codolio"></a>
-  <a href="https://github.com/priyanshukumar-001/Leetcode"><img src="https://img.shields.io/badge/C%2B%2B%20solutions-242938?style=for-the-badge&logo=leetcode&logoColor=FFA116" alt="C++ solutions on LeetCode"></a>
+  <a href="https://codolio.com/profile/priyanshupvt"><img src="https://img.shields.io/badge/Codolio-6842C2?style=for-the-badge" alt="Codolio"></a>
+  <a href="https://github.com/priyanshukumar-001/Leetcode"><img src="https://img.shields.io/badge/LeetCode-242938?style=for-the-badge&logo=leetcode&logoColor=FFA116" alt="C++ solutions on LeetCode"></a>
 </p>
 
 <p align="center">
   <img src="https://readmes.pages.dev/text/say/Tech%20stack/underline/color-9781ef/size-28" width="152" alt="Tech stack"><br>
   <img src="https://skillicons.dev/icons?i=python,ts,cpp,react,nodejs,fastapi,git,github&perline=8" width="442" alt="Python, TypeScript, C++, React, Node.js, FastAPI, Git and GitHub">
 </p>
+
+<a href="https://github.com/priyanshukumar-001?tab=repositories">
+  <img src="./assets/stats.svg" width="100%" alt="GitHub stats, current and longest streaks, and top five languages by code size">
+</a>
 
 <p align="center">
   <img src="https://readmes.pages.dev/text/say/Selected%20work/underline/color-9781ef/size-28" width="196" alt="Selected work">
@@ -68,3 +68,7 @@ Explore the research paper, implementation, tests and benchmarks for a study of 
 </td>
 </tr>
 </table>
+
+<p align="center">
+  <img src="./assets/snake.svg" width="100%" alt="A snake moving through my public GitHub contribution calendar">
+</p>

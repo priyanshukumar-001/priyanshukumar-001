@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 300" width="1080" height="300" role="img" aria-labelledby="title">
+<title id="title">Priyanshu Kumar under a shooting star above a mountain lake</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#090f2b"/><stop offset=".36" stop-color="#302864"/>
+    <stop offset=".6" stop-color="#945794"/><stop offset=".77" stop-color="#ffac89"/>
+    <stop offset="1" stop-color="#403275"/>
+  </linearGradient>
+  <linearGradient id="lake" x2="0" y2="1">
+    <stop stop-color="#bc7baf"/><stop offset=".3" stop-color="#564d91"/><stop offset="1" stop-color="#101a42"/>
+  </linearGradient>
+  <radialGradient id="halo"><stop stop-color="#ffdbaf" stop-opacity=".55"/><stop offset="1" stop-color="#ffc9e9" stop-opacity="0"/></radialGradient>
+  <linearGradient id="tail"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+  <pattern id="stars" width="241" height="108" patternUnits="userSpaceOnUse">
+    <path stroke="#c0dbff" stroke-linecap="round" stroke-width="1.7" d="M8 31h.1M113 15h.1M213 83h.1M44 73h.1M137 58h.1M186 38h.1M81 92h.1M230 20h.1"/>
+    <path stroke="white" stroke-linecap="round" d="M14 89h.1M58 47h.1M168 96h.1M89 6h.1M217 54h.1M158 28h.1M71 17h.1"/>
+  </pattern>
+  <path id="star" fill="#ffefff" d="M0-6L1-1 6 0 1 1 0 6-1 1-6 0-1-1Z"/>
+  <path id="pine" d="M0 0L-6 20-3 18-11 34-6 31-15 49-8 46-19 64-3 61-3 72H3V61L19 64 8 46 15 49 6 31 11 34 3 18 6 20Z"/>
+  <g id="forest">
+    <use href="#pine" x="0" y="15"/><use href="#pine" x="19" y="4"/><use href="#pine" x="43" y="27"/><use href="#pine" x="60" y="10"/><use href="#pine" x="84" y="33"/><use href="#pine" x="105" y="22"/><use href="#pine" x="129" y="46"/>
+    <path d="M-20 70L140 100V180H-20Z"/>
+  </g>
+  <clipPath id="frame"><rect width="1080" height="300" rx="22"/></clipPath>
+  <style>
+    .twinkle{animation:pulse 3s ease-in-out infinite alternate}
+    .mist{animation:drift 24s ease-in-out infinite alternate}
+    .ripple{animation:drift 6s ease-in-out infinite alternate}
+    .meteor{animation:shoot 8s linear infinite}
+    @keyframes pulse{from{opacity:.23}to{opacity:1}}
+    @keyframes drift{from{transform:translateX(-15px)}to{transform:translateX(20px)}}
+    @keyframes shoot{0%,4%{opacity:0;transform:translate(-80px,-50px)}7%{opacity:1}18%,100%{opacity:0;transform:translate(310px,105px)}}
+    @media(prefers-reduced-motion:reduce){g{animation:none!important}.meteor{opacity:0}}
+  </style>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="1080" height="300" fill="url(#sky)"/>
+  <rect width="1080" height="154" fill="url(#stars)" opacity=".65"/>
+  <g class="twinkle"><use href="#star" x="94" y="68"/><use href="#star" x="290" y="42"/><use href="#star" x="713" y="28"/><use href="#star" x="1006" y="95"/></g>
+  <g class="twinkle" style="animation-delay:-2s"><use href="#star" x="218" y="99"/><use href="#star" x="530" y="36"/><use href="#star" x="825" y="106"/></g>
+  <g class="meteor"><path d="M90 8l102 41" stroke="url(#tail)" stroke-width="2"/><circle cx="192" cy="49" r="2" fill="white"/></g>
+  <circle cx="916" cy="76" r="94" fill="url(#halo)"/><circle cx="916" cy="76" r="30" fill="#fff1dc"/>
+  <g fill="#ffd4df" opacity=".26" class="mist"><path d="M-30 121Q62 116 110 111L144 115 214 116 255 120ZM788 102L882 94 966 100 1006 102ZM675 161L773 153 903 160ZM120 152L220 142 320 152Z"/></g>
+  <text x="540" y="119" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="66" letter-spacing="-2" fill="#fff">Priyanshu Kumar</text>
+  <text x="540" y="154" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="15" letter-spacing="5" fill="#ffebea">APPLIED AI · DATA SCIENCE</text>
+  <path fill="#835380" d="M0 219L184 145 227 173 291 154 387 198 463 178 539 212 620 184 667 192 748 149 867 204 1044 142 1080 228V250H0Z"/>
+  <path fill="#513f7d" d="M0 137L132 184 201 140 277 191 331 174 447 223 513 202 584 229 708 183 755 197 863 130 895 147 944 124 1080 179V240H0Z"/>
+  <path fill="#d8a1c1" d="M151 173L201 140 240 167 209 154 218 169 194 154 184 163 185 156ZM812 162L863 130 895 147 944 124 992 143 946 135 954 145 931 139 895 154 863 143 870 153 850 144Z"/>
+  <path fill="#272957" d="M0 120L114 175 185 178 256 202 363 217 509 231H0ZM1080 123L984 177 916 169 835 203 793 201 632 232H1080Z"/>
+  <rect y="230" width="1080" height="70" fill="url(#lake)"/>
+  <g class="ripple" fill="none" stroke-linecap="round" stroke-width="2" stroke="#f9b3ce" opacity=".7">
+    <path d="M362 233h235m36 0h70M445 238h100m18 0h77M516 245h85M423 251h64m25 0h41M573 259h39M476 267h76M533 276h46M307 247h45M711 243h42M683 264h36"/>
+  </g>
+  <path fill="#111a40" d="M0 152L240 219 399 237 192 241 292 259 0 282ZM1080 169L875 215 708 235 940 242 789 260 1080 282Z"/>
+  <g fill="#101936"><use href="#forest" transform="translate(130 177) scale(.65)"/><use href="#forest" transform="translate(962 168) scale(-.72 .72)"/></g>
+  <g fill="#080f26">
+    <use href="#forest" transform="translate(-5 118) scale(1.7)"/><use href="#forest" transform="translate(1080 117) scale(-1.8 1.8)"/>
+    <path d="M0 216L307 273 390 282 476 300H0ZM1080 215L804 270 671 300H1080Z"/>
+  </g>
+</g>
+</svg>

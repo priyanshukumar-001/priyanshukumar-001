@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="232" viewBox="0 0 1080 232" font-family="Segoe UI,Arial,sans-serif" role="img"><title>144 contributions · 2 day streak · Top languages</title>
+<rect x="1" y="1" width="336" height="230" rx="18" fill="#10172c" stroke="#2b3654"/>
+<text x="23" y="38" font-size="22" fill="#b6a2ff" font-weight="700" text-anchor="start">GitHub stats</text>
+<rect x="352" y="1" width="328" height="230" rx="18" fill="#10172c" stroke="#2b3654"/>
+<text x="374" y="38" font-size="22" fill="#ffac95" font-weight="700" text-anchor="start">Contribution streak</text>
+<rect x="695" y="1" width="384" height="230" rx="18" fill="#10172c" stroke="#2b3654"/>
+<text x="717" y="38" font-size="22" fill="#71e2cf" font-weight="700" text-anchor="start">Top languages</text>
+<text x="23" y="98" font-size="46" fill="white" font-weight="700" text-anchor="start">144</text>
+<text x="23" y="125" font-size="16" fill="#b9c6e1" font-weight="400" text-anchor="start">Contributions · past year</text>
+<text x="23" y="164" font-size="18" fill="#dfd9ff" font-weight="600" text-anchor="start">34 active days</text>
+<text x="23" y="198" font-size="18" fill="#dfd9ff" font-weight="600" text-anchor="start">10 public repositories</text>
+<text x="374" y="98" font-size="44" fill="white" font-weight="700" text-anchor="start">2 days</text>
+<text x="374" y="125" font-size="16" fill="#b9c6e1" font-weight="400" text-anchor="start">Current streak</text>
+<text x="374" y="164" font-size="18" fill="#ffd5ca" font-weight="600" text-anchor="start">Longest · 7 days</text>
+<text x="374" y="198" font-size="15" fill="#b9c6e1" font-weight="400" text-anchor="start">Updated 25 Dec 2026</text>
+<text x="717" y="72" font-size="16" fill="#eef2ff" font-weight="500" text-anchor="start">TypeScript</text>
+<rect x="893" y="62" width="97" height="9" rx="4" fill="#27324d"/>
+<rect x="893" y="62" width="97.0" height="9" rx="4" fill="#a58aff"/>
+<text x="1057" y="72" font-size="15" fill="#eef2ff" font-weight="600" text-anchor="end">47.6%</text>
+<text x="717" y="101" font-size="16" fill="#eef2ff" font-weight="500" text-anchor="start">HTML</text>
+<rect x="893" y="91" width="97" height="9" rx="4" fill="#27324d"/>
+<rect x="893" y="91" width="42.6" height="9" rx="4" fill="#60d9c8"/>
+<text x="1057" y="101" font-size="15" fill="#eef2ff" font-weight="600" text-anchor="end">20.9%</text>
+<text x="717" y="130" font-size="16" fill="#eef2ff" font-weight="500" text-anchor="start">Python</text>
+<rect x="893" y="120" width="97" height="9" rx="4" fill="#27324d"/>
+<rect x="893" y="120" width="20.3" height="9" rx="4" fill="#ffa989"/>
+<text x="1057" y="130" font-size="15" fill="#eef2ff" font-weight="600" text-anchor="end">10.0%</text>
+<text x="717" y="159" font-size="16" fill="#eef2ff" font-weight="500" text-anchor="start">JavaScript</text>
+<rect x="893" y="149" width="97" height="9" rx="4" fill="#27324d"/>
+<rect x="893" y="149" width="18.2" height="9" rx="4" fill="#6aabff"/>
+<text x="1057" y="159" font-size="15" fill="#eef2ff" font-weight="600" text-anchor="end">8.9%</text>
+<text x="717" y="188" font-size="16" fill="#eef2ff" font-weight="500" text-anchor="start">Jupyter Notebook</text>
+<rect x="893" y="178" width="97" height="9" rx="4" fill="#27324d"/>
+<rect x="893" y="178" width="11.9" height="9" rx="4" fill="#f5d779"/>
+<text x="1057" y="188" font-size="15" fill="#eef2ff" font-weight="600" text-anchor="end">5.8%</text>
+<text x="717" y="216" font-size="13" fill="#b9c6e1" font-weight="400" text-anchor="start">Code bytes in original public projects</text>
+</svg>

@@ -1,0 +1,174 @@
+"""Render the public profile cards using only Python's standard library."""
+from collections import Counter
+from datetime import date, timedelta
+from html import escape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+USER = "priyanshukumar-001"
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+DAY = timedelta(days=1)
+COLORS = ["#202840", "#53478c", "#8767dc", "#b09cff", "#71e2cf"]
+
+
+def fetch(url):
+    request = Request(url, headers={"User-Agent": "public-profile-renderer"})
+    with urlopen(request, timeout=30) as response:
+        return response.read().decode()
+
+
+def api(path):
+    return json.loads(fetch("https://api.github.com" + path))
+
+
+class Calendar(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cells = {}
+        self.values = {}
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
+        if tag == "td" and "data-date" in fields:
+            self.cells[fields["id"]] = date.fromisoformat(fields["data-date"])
+        if tag == "tool-tip":
+            self.current = self.cells.get(fields.get("for"))
+
+    def handle_data(self, data):
+        if self.current and "contribution" in data:
+            count = data.split()[0].replace(",", "")
+            self.values[self.current] = 0 if count == "No" else int(count)
+
+    def handle_endtag(self, tag):
+        if tag == "tool-tip":
+            self.current = None
+
+
+def calendar(query=""):
+    parser = Calendar()
+    parser.feed(fetch(f"https://github.com/users/{USER}/contributions{query}"))
+    if not parser.values or len(parser.values) != len(parser.cells):
+        raise ValueError("Incomplete GitHub calendar")
+    return parser.values
+
+
+def streaks(history):
+    run = longest = current = 0
+    last = max(history)
+    for day in sorted(history):
+        if history[day]:
+            run += 1
+            longest = max(longest, run)
+        elif day != last:
+            run = 0
+        current = run
+    return current, longest
+
+
+def text(x, y, label, size=16, color="#b9c6e1", weight=400, align="start"):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
+            f'font-weight="{weight}" text-anchor="{align}">{escape(str(label))}</text>')
+
+
+def save(name, height, title, elements):
+    root = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="{height}" '
+            f'viewBox="0 0 1080 {height}" font-family="Segoe UI,Arial,sans-serif" role="img">'
+            f'<title>{escape(title)}</title>')
+    (ASSETS / name).write_text("\n".join([root, *elements, "</svg>"]) + "\n", encoding="utf-8")
+
+
+def stats(profile, recent, history, languages):
+    current, longest = streaks(history)
+    total = sum(recent.values())
+    days = sum(n > 0 for n in recent.values())
+    cards = []
+    for x, w, title, accent in [(0, 338, "GitHub stats", "#b6a2ff"),
+                                 (351, 330, "Contribution streak", "#ffac95"),
+                                 (694, 386, "Top languages", "#71e2cf")]:
+        cards.append(f'<rect x="{x+1}" y="1" width="{w-2}" height="230" rx="18" fill="#10172c" stroke="#2b3654"/>')
+        cards.append(text(x+23, 38, title, 22, accent, 700))
+    cards.extend([
+        text(23, 98, f"{total:,}", 46, "white", 700),
+        text(23, 125, "Contributions · past year"),
+        text(23, 164, f"{days} active days", 18, "#dfd9ff", 600),
+        text(23, 198, f"{profile['public_repos']} public repositories", 18, "#dfd9ff", 600),
+        text(374, 98, f"{current} day{'s' if current != 1 else ''}", 44, "white", 700),
+        text(374, 125, "Current streak"),
+        text(374, 164, f"Longest · {longest} days", 18, "#ffd5ca", 600),
+        text(374, 198, f"Updated {max(recent):%d %b %Y}", 15)
+    ])
+    palette = ["#a58aff", "#60d9c8", "#ffa989", "#6aabff", "#f5d779"]
+    for index, (name, count) in enumerate(languages.most_common(5)):
+        y = 72 + index * 29
+        share = count / languages.total()
+        width = round(97 * count / max(languages.values()), 1)
+        cards.extend([text(717, y, name, 16, "#eef2ff", 500),
+                      f'<rect x="893" y="{y-10}" width="97" height="9" rx="4" fill="#27324d"/>',
+                      f'<rect x="893" y="{y-10}" width="{width}" height="9" rx="4" fill="{palette[index]}"/>',
+                      text(1057, y, f"{share:.1%}", 15, "#eef2ff", 600, "end")])
+    cards.append(text(717, 216, "Code bytes in original public projects", 13))
+    save("stats.svg", 232, f"{total} contributions · {current} day streak · Top languages", cards)
+
+
+def snake(recent):
+    # Visit every day once, alternating direction in each week.
+    start = min(recent)
+    start -= timedelta(days=(start.weekday()+1) % 7)
+    weeks = (max(recent)-start).days // 7 + 1
+    points = []
+    blocks = []
+    peak = max(1, max(recent.values()))
+    origin = (1080 - (weeks-1)*19) // 2
+    for week in range(weeks):
+        for row in (range(7) if week % 2 == 0 else reversed(range(7))):
+            day = start + timedelta(days=week*7 + row)
+            x, y = origin + week*19, 64 + row*19
+            points.append(f"{x},{y}")
+            if day not in recent:
+                continue
+            n = recent[day]
+            level = 0 if not n else min(4, 1 + int(3*(n/peak)**0.5))
+            animation = ""
+            if n:
+                at = len(points)/(weeks*7+8)
+                animation = (f'<animate attributeName="fill" dur="32s" repeatCount="indefinite" '
+                             f'values="{COLORS[level]};{COLORS[0]};{COLORS[level]};{COLORS[level]}" '
+                             f'keyTimes="0;{at:.6f};{at+.016:.6f};1" calcMode="discrete"/>')
+            blocks.append(f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="3" fill="{COLORS[level]}">{animation}</rect>')
+    path = "M" + " L".join(points + [f"{origin + (weeks-1)*19+152},{y}"])
+    elements = ['<rect width="1080" height="213" rx="18" fill="#10172c"/>',
+                text(26, 34, "Contribution snake", 21, "#b6a2ff", 700),
+                text(1050, 34, f"{min(recent):%b %Y} – {max(recent):%b %Y}", 15, "#b9c6e1", 400, "end"),
+                *blocks, f'<path id="route" d="{path}" fill="none"/>']
+    for i in reversed(range(9)):
+        radius = 8-i*.45
+        eyes = '<path stroke="#10172c" stroke-width="2.8" stroke-linecap="round" d="M2 -3h.1M2 3h.1"/>' if i == 0 else ""
+        elements.append(f'<g opacity="{1-i*.078:.2f}"><circle r="{radius}" fill="#ffbf94"/>{eyes}'
+                        f'<animateMotion dur="32s" rotate="auto" begin="{i*.061}s" repeatCount="indefinite">'
+                        '<mpath xlink:href="#route"/></animateMotion></g>')
+    save("snake.svg", 213, "Animated snake on the past year of GitHub contributions", elements)
+
+
+if __name__ == "__main__":
+    profile = api(f"/users/{USER}")
+    recent = calendar()
+    history = {}
+    for year in range(int(profile["created_at"][:4]), min(recent).year+1):
+        history.update(calendar(f"?from={year}-01-01&to={year}-12-31"))
+    history.update(recent)
+    languages = Counter()
+    page = 1
+    while True:
+        repos = api(f"/users/{USER}/repos?per_page=100&page={page}")
+        for repo in repos:
+            if not repo["fork"] and repo["name"] != USER:
+                languages.update(api(f"/repos/{USER}/{repo['name']}/languages"))
+        if len(repos) < 100:
+            break
+        page += 1
+    print(max(recent), sum(recent.values()), streaks(history), languages.most_common(5))
+    stats(profile, recent, history, languages)
+    snake(recent)
