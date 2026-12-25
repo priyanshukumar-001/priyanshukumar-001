@@ -19,7 +19,7 @@
 </p>
 
 <a href="https://github.com/priyanshukumar-001?tab=repositories">
-  <img src="./assets/stats.svg?v=688f5f7c3194" width="100%" alt="Public GitHub stats, current and longest streaks, and top five languages by code size">
+  <img src="./assets/stats.svg?v=91f8ae453681" width="100%" alt="Public GitHub stats, current and longest streaks, and top five languages by code size">
 </a>
 
 <p align="center">
@@ -70,5 +70,5 @@ Explore the research paper, implementation, tests and benchmarks for a study of 
 </table>
 
 <p align="center">
-  <img src="./assets/snake.svg?v=da1bfffd99a5" width="100%" alt="A snake moving through my public GitHub contribution calendar">
+  <img src="./assets/snake.svg?v=7b8d7c43a6c6" width="100%" alt="A snake moving through my public GitHub contribution calendar">
 </p>
