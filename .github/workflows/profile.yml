@@ -1,6 +1,7 @@
 name: Refresh public profile
 on:
   schedule:
+    - cron: '3-58/5 * * * *'
     - cron: '47 19 * * *'
   workflow_dispatch:
   push:
@@ -15,14 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - run: python3 scripts/profile.py
+        env:
+          QUICK_CHECK: ${{ github.event.schedule == '3-58/5 * * * *' }}
       - name: Publish changed graphics
         run: |
           git add -- assets README.md
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh public contributions and language usage'
+            git commit -m 'Refresh LeetCode and GitHub profile cards'
             git push
           fi
