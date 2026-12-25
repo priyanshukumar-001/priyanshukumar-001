@@ -19,7 +19,7 @@
 </p>
 
 <a href="https://github.com/priyanshukumar-001?tab=repositories">
-  <img src="./assets/stats-e6c739784532.svg" width="100%" alt="Public GitHub stats, current and longest streaks, and top five languages by code size">
+  <img src="./assets/stats-f48e8ac82cd5.svg" width="100%" alt="LeetCode problems solved by difficulty, GitHub contribution streak and top languages">
 </a>
 
 <a href="https://leetcode.com/u/priyanshupvt/">

@@ -80,29 +80,55 @@ def save(name, height, title, elements):
     root = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="{height}" '
             f'viewBox="0 0 1080 {height}" font-family="Segoe UI,Arial,sans-serif" role="img">'
             f'<title>{escape(title)}</title>')
-    (ASSETS / name).write_text("\n".join([root, *elements, "</svg>"]) + "\n", encoding="utf-8")
+    (ASSETS / name).write_text("\n".join([root, *elements, "</svg>"]) + "\n", encoding="utf-8", newline="\n")
 
 
-def stats(profile, recent, history, languages):
+def solved_counts():
+    query = """query Solved {
+      matchedUser(username: "priyanshupvt") {
+        submitStatsGlobal { acSubmissionNum { difficulty count } }
+      }
+    }"""
+    user = leetcode_user(query)
+    rows = user["submitStatsGlobal"]["acSubmissionNum"]
+    counts = {row["difficulty"]: row["count"] for row in rows}
+    if sum(counts[key] for key in ("Easy", "Medium", "Hard")) != counts["All"]:
+        raise ValueError("Inconsistent LeetCode totals")
+    return counts
+
+
+def stats(solved, recent, history, languages):
     current, longest = streaks(history)
-    total = sum(recent.values())
-    days = sum(n > 0 for n in recent.values())
+    total = solved["All"]
     cards = []
-    for x, w, title, accent in [(0, 338, "Public GitHub stats", "#b6a2ff"),
+    for x, w, title, accent in [(0, 338, "LeetCode problems", "#b6a2ff"),
                                  (351, 330, "Contribution streak", "#ffac95"),
                                  (694, 386, "Top languages", "#71e2cf")]:
         cards.append(f'<rect x="{x+1}" y="1" width="{w-2}" height="230" rx="18" fill="#10172c" stroke="#2b3654"/>')
         cards.append(text(x+23, 38, title, 22, accent, 700))
     cards.extend([
-        text(23, 98, f"{total:,}", 46, "white", 700),
-        text(23, 125, "Contributions · past year"),
-        text(23, 164, f"{days} active days", 18, "#dfd9ff", 600),
-        text(23, 198, f"{profile['public_repos']} public repositories", 18, "#dfd9ff", 600),
+        '<circle cx="90" cy="137" r="63" fill="none" stroke="#27324d" stroke-width="10"/>',
+        text(90, 142, f"{total:,}", 34 if total < 1000 else 28, "white", 700, "middle"),
+        text(90, 164, "Solved", 15, align="middle"),
         text(374, 98, f"{current} day{'s' if current != 1 else ''}", 44, "white", 700),
         text(374, 125, "Current public streak"),
         text(374, 164, f"Longest · {longest} days", 18, "#ffd5ca", 600),
         text(374, 198, f"Updated {max(recent):%d %b %Y}", 15)
     ])
+    offset = 0
+    for index, (level, color) in enumerate([("Easy", "#51d9bd"), ("Medium", "#ffbf59"), ("Hard", "#ff758d")]):
+        count = solved[level]
+        share = 100 * count / max(1, total)
+        if count:
+            arc = share - min(1.2, share / 4)
+            cards.append(f'<circle cx="90" cy="137" r="63" fill="none" stroke="{color}" '
+                         f'stroke-width="10" pathLength="100" stroke-dasharray="{arc} {100-arc}" '
+                         f'stroke-dashoffset="{-offset}" transform="rotate(-90 90 137)"/>')
+        offset += share
+        y = 103 + index * 40
+        cards.extend([f'<circle cx="184" cy="{y-6}" r="4.5" fill="{color}"/>',
+                      text(197, y, level, 16, "#dfd9ff", 500),
+                      text(314, y, count, 19, color, 700, "end")])
     palette = ["#a58aff", "#60d9c8", "#ffa989", "#6aabff", "#f5d779"]
     for index, (name, count) in enumerate(languages.most_common(5)):
         y = 72 + index * 29
@@ -113,7 +139,19 @@ def stats(profile, recent, history, languages):
                       f'<rect x="893" y="{y-10}" width="{width}" height="9" rx="4" fill="{palette[index]}"/>',
                       text(1057, y, f"{share:.1%}", 15, "#eef2ff", 600, "end")])
     cards.append(text(717, 216, "Code bytes in original public projects", 13))
-    save("stats.svg", 232, f"{total} contributions · {current} day streak · Top languages", cards)
+    save("stats.svg", 232, f"{total} LeetCode problems solved · {current} day GitHub streak · Top languages", cards)
+
+
+def leetcode_user(query, variables=None):
+    request = Request(
+        "https://leetcode.com/graphql/",
+        data=json.dumps({"query": query, "variables": variables or {}}).encode(),
+        headers={"Content-Type": "application/json",
+                 "Referer": "https://leetcode.com/u/priyanshupvt/",
+                 "User-Agent": "GitHub-Profile-Calendar/1.0"},
+    )
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)["data"]["matchedUser"]
 
 
 def leetcode_days(today):
@@ -126,16 +164,7 @@ def leetcode_days(today):
             userCalendar(year: $year) { submissionCalendar }
           }
         }"""
-        request = Request(
-            "https://leetcode.com/graphql/",
-            data=json.dumps({"query": query, "variables": {"year": year}}).encode(),
-            headers={"Content-Type": "application/json",
-                     "Referer": "https://leetcode.com/u/priyanshupvt/",
-                     "User-Agent": "GitHub-Profile-Calendar/1.0"},
-        )
-        with urlopen(request, timeout=20) as response:
-            result = json.load(response)
-        data = result["data"]["matchedUser"]["userCalendar"]
+        data = leetcode_user(query, {"year": year})["userCalendar"]
         calendar_data = json.loads(data["submissionCalendar"])
         if not calendar_data:
             raise ValueError("Empty LeetCode calendar")
@@ -228,7 +257,7 @@ def github_cards():
             break
         page += 1
     print(max(recent), sum(recent.values()), streaks(history), languages.most_common(5))
-    stats(profile, recent, history, languages)
+    stats(solved_counts(), recent, history, languages)
 
 if __name__ == "__main__":
     updated = False
