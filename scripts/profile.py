@@ -85,7 +85,7 @@ def stats(profile, recent, history, languages):
     total = sum(recent.values())
     days = sum(n > 0 for n in recent.values())
     cards = []
-    for x, w, title, accent in [(0, 338, "GitHub stats", "#b6a2ff"),
+    for x, w, title, accent in [(0, 338, "Public GitHub stats", "#b6a2ff"),
                                  (351, 330, "Contribution streak", "#ffac95"),
                                  (694, 386, "Top languages", "#71e2cf")]:
         cards.append(f'<rect x="{x+1}" y="1" width="{w-2}" height="230" rx="18" fill="#10172c" stroke="#2b3654"/>')
@@ -96,7 +96,7 @@ def stats(profile, recent, history, languages):
         text(23, 164, f"{days} active days", 18, "#dfd9ff", 600),
         text(23, 198, f"{profile['public_repos']} public repositories", 18, "#dfd9ff", 600),
         text(374, 98, f"{current} day{'s' if current != 1 else ''}", 44, "white", 700),
-        text(374, 125, "Current streak"),
+        text(374, 125, "Current public streak"),
         text(374, 164, f"Longest · {longest} days", 18, "#ffd5ca", 600),
         text(374, 198, f"Updated {max(recent):%d %b %Y}", 15)
     ])

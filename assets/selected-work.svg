@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="46" viewBox="0 0 218 46" role="img">
+  <title>Selected work</title>
+  <style>
+    text { fill:#7352c2 }
+    @media(prefers-color-scheme:dark) { text { fill:#b69bff } }
+    .shine { animation:glide 4s ease-in-out infinite }
+    @keyframes glide { from { transform:translateX(-56px) } to { transform:translateX(218px) } }
+    @media(prefers-reduced-motion:reduce) { .shine { animation:none } }
+  </style>
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="#9781ef"/><stop offset=".5" stop-color="#70efd7"/><stop offset="1" stop-color="#9781ef"/>
+    </linearGradient>
+  </defs>
+  <text x="50%" y="31" font-family="Segoe UI,Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle">Selected work</text>
+  <rect y="39" width="218" height="3" rx="1.5" fill="#9781ef"/>
+  <rect class="shine" y="39" width="56" height="3" fill="url(#light)"/>
+</svg>
