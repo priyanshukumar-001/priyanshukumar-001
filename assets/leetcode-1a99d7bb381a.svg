@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="112" viewBox="0 0 1080 112" font-family="Segoe UI,Arial,sans-serif" role="img"><title>Current LeetCode streak: 10 days</title>
+<rect x="1" y="1" width="1078" height="110" rx="18" fill="#10172c" stroke="#2b3654"/>
+<path d="M46 34L25 55L45 76" stroke="#ffb956" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M43 55H62" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<text x="82" y="45" font-size="21" fill="#ffc065" font-weight="700" text-anchor="start">LeetCode streak</text>
+<text x="82" y="83" font-size="32" fill="#ffffff" font-weight="700" text-anchor="start">10 days</text>
+<text x="351" y="35" font-size="16" fill="#dfd9ff" font-weight="600" text-anchor="start">Submission activity</text>
+<text x="1052" y="35" font-size="15" fill="#b9c6e1" font-weight="400" text-anchor="end">12 Dec – 25 Dec 2026 UTC</text>
+<rect x="351" y="51" width="38" height="35" rx="8" fill="#27324d"/>
+<text x="370" y="74" font-size="16" fill="#bbc6dd" font-weight="700" text-anchor="middle">12</text>
+<rect x="402" y="51" width="38" height="35" rx="8" fill="#27324d"/>
+<text x="421" y="74" font-size="16" fill="#bbc6dd" font-weight="700" text-anchor="middle">13</text>
+<rect x="453" y="51" width="38" height="35" rx="8" fill="#27324d"/>
+<text x="472" y="74" font-size="16" fill="#bbc6dd" font-weight="700" text-anchor="middle">14</text>
+<rect x="504" y="51" width="38" height="35" rx="8" fill="#27324d"/>
+<text x="523" y="74" font-size="16" fill="#bbc6dd" font-weight="700" text-anchor="middle">15</text>
+<rect x="555" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="574" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">16</text>
+<rect x="606" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="625" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">17</text>
+<rect x="657" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="676" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">18</text>
+<rect x="708" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="727" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">19</text>
+<rect x="759" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="778" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">20</text>
+<rect x="810" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="829" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">21</text>
+<rect x="861" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="880" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">22</text>
+<rect x="912" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="931" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">23</text>
+<rect x="963" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="982" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">24</text>
+<rect x="1014" y="51" width="38" height="35" rx="8" fill="#ffbf66"/>
+<text x="1033" y="74" font-size="16" fill="#10172c" font-weight="700" text-anchor="middle">25</text>
+</svg>

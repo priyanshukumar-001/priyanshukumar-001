@@ -22,6 +22,10 @@
   <img src="./assets/stats-87072266b673.svg" width="100%" alt="Public GitHub stats, current and longest streaks, and top five languages by code size">
 </a>
 
+<a href="https://leetcode.com/u/priyanshupvt/">
+  <img src="./assets/leetcode-1a99d7bb381a.svg" width="100%" alt="Current LeetCode submission streak and last 14 days of activity">
+</a>
+
 <p align="center">
   <img src="./assets/selected-work.svg" width="218" alt="Selected work">
 </p>

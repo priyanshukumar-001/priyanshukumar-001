@@ -1,6 +1,7 @@
 """Render the public profile cards using only Python's standard library."""
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+from urllib.error import URLError
 from html import escape
 from html.parser import HTMLParser
 import hashlib
@@ -154,12 +155,87 @@ def snake(recent):
     save("snake.svg", 213, "Animated snake on the past year of GitHub contributions", elements)
 
 
+def leetcode_days(today):
+    # Calendar keys are UTC midnights. Request older years only for very long runs.
+    days = set()
+    year = None
+    while True:
+        query = """query Calendar($year: Int) {
+          matchedUser(username: "priyanshupvt") {
+            userCalendar(year: $year) { submissionCalendar }
+          }
+        }"""
+        request = Request(
+            "https://leetcode.com/graphql/",
+            data=json.dumps({"query": query, "variables": {"year": year}}).encode(),
+            headers={"Content-Type": "application/json",
+                     "Referer": "https://leetcode.com/u/priyanshupvt/",
+                     "User-Agent": "GitHub-Profile-Calendar/1.0"},
+        )
+        with urlopen(request, timeout=20) as response:
+            result = json.load(response)
+        data = result["data"]["matchedUser"]["userCalendar"]
+        calendar_data = json.loads(data["submissionCalendar"])
+        if not calendar_data:
+            raise ValueError("Empty LeetCode calendar")
+        days.update(datetime.fromtimestamp(int(key), timezone.utc).date()
+                    for key, count in calendar_data.items() if count > 0)
+        # A rolling calendar can truncate a streak at its oldest edge.
+        first = min(days)
+        if (today - first).days < 360:
+            break
+        end = today if today in days else today - DAY
+        if current_run(days, today) != (end - first).days + 1:
+            break
+        previous = (first - DAY).year
+        if previous == year or previous < 2011:
+            break
+        year = previous
+    return days
+
+
+def current_run(days, today):
+    # Today's submission can still arrive before midnight UTC.
+    end = today if today in days else today - DAY
+    length = 0
+    while end - length * DAY in days:
+        length += 1
+    return length
+
+
+def leetcode_card():
+    today = datetime.now(timezone.utc).date()
+    days = leetcode_days(today)
+    length = current_run(days, today)
+    label = f"{length} day" if length == 1 else f"{length} days"
+    parts = [
+        '<rect x="1" y="1" width="1078" height="110" rx="18" fill="#10172c" stroke="#2b3654"/>',
+        '<path d="M46 34L25 55L45 76" stroke="#ffb956" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+        '<path d="M43 55H62" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
+        text(82, 45, "LeetCode streak", 21, "#ffc065", 700),
+        text(82, 83, label, 32, "#ffffff", 700),
+        text(351, 35, "Submission activity", 16, "#dfd9ff", 600),
+        text(1052, 35, f"{today - 13*DAY:%d %b} – {today:%d %b %Y} UTC", 15, "#b9c6e1", 400, "end"),
+    ]
+    for i in range(14):
+        day = today - (13 - i) * DAY
+        x = 351 + 51 * i
+        active = day in days
+        fill = "#ffbf66" if active else "#27324d"
+        parts.append(f'<rect x="{x}" y="51" width="38" height="35" rx="8" fill="{fill}"/>')
+        parts.append(text(x+19, 74, day.day, 16, "#10172c" if active else "#bbc6dd", 700, "middle"))
+    save("leetcode.svg", 112, f"Current LeetCode streak: {label}", parts)
+    print("Current LeetCode streak:", label)
+
+
 def update_image_links():
     # GitHub can serve a cached image after a successful workflow run.
     readme = ASSETS.parent / "README.md"
     content = readme.read_text(encoding="utf-8")
-    for stem in ("stats", "snake"):
+    for stem in ("stats", "snake", "leetcode"):
         source = ASSETS / f"{stem}.svg"
+        if not source.exists():
+            continue
         version = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
         target = ASSETS / f"{stem}-{version}.svg"
         pattern = rf'\./assets/{stem}(?:-[0-9a-f]{{12}})?\.svg(?:\?v=[0-9a-f]+)?'
@@ -173,7 +249,7 @@ def update_image_links():
     readme.write_text(content, encoding="utf-8")
 
 
-if __name__ == "__main__":
+def github_cards():
     profile = api(f"/users/{USER}")
     recent = calendar()
     history = {}
@@ -193,4 +269,15 @@ if __name__ == "__main__":
     print(max(recent), sum(recent.values()), streaks(history), languages.most_common(5))
     stats(profile, recent, history, languages)
     snake(recent)
+
+if __name__ == "__main__":
+    updated = False
+    for render in (github_cards, leetcode_card):
+        try:
+            render()
+            updated = True
+        except (URLError, TimeoutError, ValueError, KeyError, TypeError) as error:
+            print(f"::warning::{render.__name__} unavailable ({type(error).__name__}). Keeping previous cards.")
+    if not updated:
+        raise RuntimeError("Both public calendars are unavailable")
     update_image_links()
