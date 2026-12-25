@@ -19,11 +19,11 @@
 </p>
 
 <a href="https://github.com/priyanshukumar-001?tab=repositories">
-  <img src="./assets/stats-87072266b673.svg" width="100%" alt="Public GitHub stats, current and longest streaks, and top five languages by code size">
+  <img src="./assets/stats-2a7dfadf934f.svg" width="100%" alt="Public GitHub stats, current and longest streaks, and top five languages by code size">
 </a>
 
 <a href="https://leetcode.com/u/priyanshupvt/">
-  <img src="./assets/leetcode-1a99d7bb381a.svg" width="100%" alt="Current LeetCode submission streak and last 14 days of activity">
+  <img src="./assets/leetcode-906ce6456d98.svg" width="100%" alt="Current LeetCode submission streak and last 14 days of activity">
 </a>
 
 <p align="center">
@@ -74,5 +74,5 @@ Explore the research paper, implementation, tests and benchmarks for a study of 
 </table>
 
 <p align="center">
-  <img src="./assets/snake-7b8d7c43a6c6.svg" width="100%" alt="A snake moving through my public GitHub contribution calendar">
+  <img src="./assets/snake-5697fdf6b4bf.svg" width="100%" alt="A snake moving through my public GitHub contribution calendar">
 </p>
