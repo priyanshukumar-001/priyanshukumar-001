@@ -158,10 +158,18 @@ def update_image_links():
     # GitHub can serve a cached image after a successful workflow run.
     readme = ASSETS.parent / "README.md"
     content = readme.read_text(encoding="utf-8")
-    for name in ("stats.svg", "snake.svg"):
-        version = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
-        path = f"./assets/{name}"
-        content = re.sub(re.escape(path) + r'(?:\?v=[0-9a-f]+)?', f"{path}?v={version}", content)
+    for stem in ("stats", "snake"):
+        source = ASSETS / f"{stem}.svg"
+        version = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+        target = ASSETS / f"{stem}-{version}.svg"
+        pattern = rf'\./assets/{stem}(?:-[0-9a-f]{{12}})?\.svg(?:\?v=[0-9a-f]+)?'
+        content, matches = re.subn(pattern, f"./assets/{target.name}", content)
+        if matches != 1:
+            raise ValueError(f"Expected one README image for {stem}")
+        source.replace(target)
+        for old in ASSETS.glob(f"{stem}-*.svg"):
+            if old != target and re.fullmatch(rf"{stem}-[0-9a-f]{{12}}\.svg", old.name):
+                old.unlink()
     readme.write_text(content, encoding="utf-8")
 
 
