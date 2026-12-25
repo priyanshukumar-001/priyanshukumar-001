@@ -6,7 +6,6 @@ from html import escape
 from html.parser import HTMLParser
 import hashlib
 import json
-import os
 import re
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -84,11 +83,10 @@ def save(name, height, title, elements):
     (ASSETS / name).write_text("\n".join([root, *elements, "</svg>"]) + "\n", encoding="utf-8", newline="\n")
 
 
-def leetcode_snapshot():
-    query = """query Profile {
+def solved_counts():
+    query = """query Solved {
       matchedUser(username: "priyanshupvt") {
         submitStatsGlobal { acSubmissionNum { difficulty count } }
-        userCalendar { submissionCalendar }
       }
     }"""
     user = leetcode_user(query)
@@ -96,7 +94,7 @@ def leetcode_snapshot():
     counts = {row["difficulty"]: row["count"] for row in rows}
     if sum(counts[key] for key in ("Easy", "Medium", "Hard")) != counts["All"]:
         raise ValueError("Inconsistent LeetCode totals")
-    return counts, user["userCalendar"]
+    return counts
 
 
 def stats(solved, recent, history, languages):
@@ -156,11 +154,17 @@ def leetcode_user(query, variables=None):
         return json.load(response)["data"]["matchedUser"]
 
 
-def leetcode_days(today, data):
+def leetcode_days(today):
     # Calendar keys are UTC midnights. Request older years only for very long runs.
     days = set()
     year = None
     while True:
+        query = """query Calendar($year: Int) {
+          matchedUser(username: "priyanshupvt") {
+            userCalendar(year: $year) { submissionCalendar }
+          }
+        }"""
+        data = leetcode_user(query, {"year": year})["userCalendar"]
         calendar_data = json.loads(data["submissionCalendar"])
         if not calendar_data:
             raise ValueError("Empty LeetCode calendar")
@@ -177,12 +181,6 @@ def leetcode_days(today, data):
         if previous == year or previous < 2011:
             break
         year = previous
-        query = """query Calendar($year: Int) {
-          matchedUser(username: "priyanshupvt") {
-            userCalendar(year: $year) { submissionCalendar }
-          }
-        }"""
-        data = leetcode_user(query, {"year": year})["userCalendar"]
     return days
 
 
@@ -195,9 +193,9 @@ def current_run(days, today):
     return length
 
 
-def leetcode_card(data):
+def leetcode_card():
     today = datetime.now(timezone.utc).date()
-    days = leetcode_days(today, data)
+    days = leetcode_days(today)
     length = current_run(days, today)
     label = f"{length} day" if length == 1 else f"{length} days"
     parts = [
@@ -241,7 +239,7 @@ def update_image_links():
     readme.write_text(content, encoding="utf-8")
 
 
-def github_cards(solved):
+def github_cards():
     profile = api(f"/users/{USER}")
     recent = calendar()
     history = {}
@@ -259,18 +257,16 @@ def github_cards(solved):
             break
         page += 1
     print(max(recent), sum(recent.values()), streaks(history), languages.most_common(5))
-    stats(solved, recent, history, languages)
+    stats(solved_counts(), recent, history, languages)
 
 if __name__ == "__main__":
-    solved, activity = leetcode_snapshot()
-    leetcode_card(activity)
-    # Avoid fetching every repository on checks where the solved total is unchanged.
-    previous = next(ASSETS.glob("stats-*.svg"), None)
-    expected = f"<title>{solved['All']} LeetCode problems solved "
-    if (os.getenv("QUICK_CHECK") != "true" or not previous
-            or expected not in previous.read_text(encoding="utf-8")):
+    updated = False
+    for render in (github_cards, leetcode_card):
         try:
-            github_cards(solved)
+            render()
+            updated = True
         except (URLError, TimeoutError, ValueError, KeyError, TypeError) as error:
-            print(f"::warning::GitHub data unavailable ({type(error).__name__}). Keeping previous stats.")
+            print(f"::warning::{render.__name__} unavailable ({type(error).__name__}). Keeping previous cards.")
+    if not updated:
+        raise RuntimeError("Both public calendars are unavailable")
     update_image_links()
