@@ -19,7 +19,7 @@ jobs:
       - run: python3 scripts/profile.py
       - name: Publish changed graphics
         run: |
-          git add assets/stats.svg assets/snake.svg
+          git add assets/stats.svg assets/snake.svg README.md
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

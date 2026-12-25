@@ -3,7 +3,9 @@ from collections import Counter
 from datetime import date, timedelta
 from html import escape
 from html.parser import HTMLParser
+import hashlib
 import json
+import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -152,6 +154,17 @@ def snake(recent):
     save("snake.svg", 213, "Animated snake on the past year of GitHub contributions", elements)
 
 
+def update_image_links():
+    # GitHub can serve a cached image after a successful workflow run.
+    readme = ASSETS.parent / "README.md"
+    content = readme.read_text(encoding="utf-8")
+    for name in ("stats.svg", "snake.svg"):
+        version = hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:12]
+        path = f"./assets/{name}"
+        content = re.sub(re.escape(path) + r'(?:\?v=[0-9a-f]+)?', f"{path}?v={version}", content)
+    readme.write_text(content, encoding="utf-8")
+
+
 if __name__ == "__main__":
     profile = api(f"/users/{USER}")
     recent = calendar()
@@ -172,3 +185,4 @@ if __name__ == "__main__":
     print(max(recent), sum(recent.values()), streaks(history), languages.most_common(5))
     stats(profile, recent, history, languages)
     snake(recent)
+    update_image_links()
