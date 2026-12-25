@@ -74,5 +74,9 @@ Explore the research paper, implementation, tests and benchmarks for a study of 
 </table>
 
 <p align="center">
-  <img src="./assets/snake-5697fdf6b4bf.svg" width="100%" alt="A snake moving through my public GitHub contribution calendar">
+  <a href="https://cdn.jsdelivr.net/gh/priyanshukumar-001/priyanshukumar-001@main/assets/snake-4f1416773c7e.svg">
+    <img src="./assets/snake-4f1416773c7e.svg" width="100%" alt="Annual contributions with animated snake. Open to explore daily counts.">
+  </a>
+  <br>
+  <sub>Open the calendar and hover over a day for its count. · <a href="https://github.com/priyanshukumar-001#js-contribution-activity-description">Browse years on GitHub</a></sub>
 </p>
