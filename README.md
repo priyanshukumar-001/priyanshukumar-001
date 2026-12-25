@@ -72,11 +72,3 @@ Explore the research paper, implementation, tests and benchmarks for a study of 
 </td>
 </tr>
 </table>
-
-<p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/priyanshukumar-001/priyanshukumar-001@main/assets/snake-953cd0f9f41a.svg">
-    <img src="./assets/snake-953cd0f9f41a.svg" width="100%" alt="Annual contributions with animated snake. Open to explore daily counts.">
-  </a>
-  <br>
-  <sub>Open the calendar and hover over a day for its count. · <a href="https://github.com/priyanshukumar-001#js-contribution-activity-description">Browse years on GitHub</a></sub>
-</p>

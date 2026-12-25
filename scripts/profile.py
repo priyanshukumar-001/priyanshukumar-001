@@ -13,7 +13,6 @@ from urllib.request import Request, urlopen
 USER = "priyanshukumar-001"
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 DAY = timedelta(days=1)
-COLORS = ["#202840", "#53478c", "#8767dc", "#b09cff", "#71e2cf"]
 
 
 def fetch(url):
@@ -30,7 +29,6 @@ class Calendar(HTMLParser):
     def __init__(self):
         super().__init__()
         self.cells = {}
-        self.levels = {}
         self.values = {}
         self.current = None
 
@@ -39,7 +37,6 @@ class Calendar(HTMLParser):
         if tag == "td" and "data-date" in fields:
             day = date.fromisoformat(fields["data-date"])
             self.cells[fields["id"]] = day
-            self.levels[day] = int(fields["data-level"])
         if tag == "tool-tip":
             self.current = self.cells.get(fields.get("for"))
 
@@ -58,7 +55,7 @@ def calendar(query=""):
     parser.feed(fetch(f"https://github.com/users/{USER}/contributions{query}"))
     if not parser.values or len(parser.values) != len(parser.cells):
         raise ValueError("Incomplete GitHub calendar")
-    return parser
+    return parser.values
 
 
 def streaks(history):
@@ -117,65 +114,6 @@ def stats(profile, recent, history, languages):
                       text(1057, y, f"{share:.1%}", 15, "#eef2ff", 600, "end")])
     cards.append(text(717, 216, "Code bytes in original public projects", 13))
     save("stats.svg", 232, f"{total} contributions · {current} day streak · Top languages", cards)
-
-
-def snake(recent, levels):
-    # Visit every day once, alternating direction in each week.
-    start = min(recent)
-    start -= timedelta(days=(start.weekday()+1) % 7)
-    weeks = (max(recent)-start).days // 7 + 1
-    points = []
-    blocks = []
-    step = min(19, 987 // (weeks-1))
-    origin = 1052 - (weeks-1)*step
-    targets = []
-    for row, label in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        blocks.append(text(origin-16, 94+row*19, label, 14, align="end"))
-    for week in range(weeks):
-        sunday = start + timedelta(weeks=week)
-        x = origin + week*step
-        if sunday.day <= 7 and x < 1040:
-            blocks.append(text(x-6, 68, sunday.strftime("%b"), 15))
-        for row in (range(7) if week % 2 == 0 else reversed(range(7))):
-            day = start + timedelta(days=week*7 + row)
-            y = 89 + row*19
-            if day not in recent:
-                continue
-            points.append(f"{x},{y}")
-            n = recent[day]
-            fill = COLORS[levels[day]]
-            blocks.append(f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="3" fill="{fill}"/>')
-            label = f"{n:,} contribution{'' if n == 1 else 's'} on {day:%b %d, %Y}"
-            left = max(8, min(798, x-137))
-            targets.append((day, f'<g class="day" tabindex="0" aria-label="{label}">'
-                            f'<rect class="hit" x="{x-8}" y="{y-8}" width="16" height="16" rx="3" fill="transparent"/>'
-                            f'<g class="tip" transform="translate({left} {y-49})">'
-                            '<rect width="274" height="34" rx="8" fill="#f4f5ff"/>'
-                            + text(137, 22, label, 15, "#111a35", 600, "middle") + '</g></g>'))
-    blocks.append(text(24, 247, "Public activity", 14))
-    blocks.append(text(866, 247, "Less", 14))
-    for i, color in enumerate(COLORS):
-        blocks.append(f'<rect x="{908+i*20}" y="235" width="14" height="14" rx="3" fill="{color}"/>')
-    blocks.append(text(1014, 247, "More", 14))
-    path = "M" + " L".join(points + [f"1210,{y}"])
-    title = f"{sum(recent.values()):,} contributions in the last year"
-    elements = ['<style>.tip{display:none;pointer-events:none}.day:hover .tip,.day:focus .tip{display:block}'
-                '.day:hover .hit,.day:focus .hit{stroke:white;stroke-width:2}.day{outline:none}'
-                '@media(prefers-reduced-motion:reduce){.snake{display:none}}</style>',
-                '<rect width="1080" height="268" rx="18" fill="#10172c"/>',
-                text(24, 35, title, 23, "#b6a2ff", 700),
-                text(1058, 35, f"{min(recent):%d %b %Y} – {max(recent):%d %b %Y}", 15, "#b9c6e1", 400, "end"),
-                *blocks, f'<path id="route" d="{path}" fill="none"/>',
-                '<g class="snake" pointer-events="none">']
-    for i in reversed(range(9)):
-        radius = 8-i*.45
-        eyes = '<path stroke="#10172c" stroke-width="2.8" stroke-linecap="round" d="M2 -3h.1M2 3h.1"/>' if i == 0 else ""
-        elements.append(f'<g opacity="{1-i*.078:.2f}"><circle r="{radius}" fill="#ffbf94"/>{eyes}'
-                        f'<animateMotion dur="32s" rotate="auto" begin="{i*.061}s" repeatCount="indefinite">'
-                        '<mpath xlink:href="#route"/></animateMotion></g>')
-    elements.append('</g>')
-    elements.extend(markup for day, markup in sorted(targets))
-    save("snake.svg", 268, title, elements)
 
 
 def leetcode_days(today):
@@ -255,7 +193,7 @@ def update_image_links():
     # GitHub can serve a cached image after a successful workflow run.
     readme = ASSETS.parent / "README.md"
     content = readme.read_text(encoding="utf-8")
-    for stem in ("stats", "snake", "leetcode"):
+    for stem in ("stats", "leetcode"):
         source = ASSETS / f"{stem}.svg"
         if not source.exists():
             continue
@@ -265,11 +203,6 @@ def update_image_links():
         content, matches = re.subn(pattern, f"./assets/{target.name}", content)
         if matches != 1:
             raise ValueError(f"Expected one README image for {stem}")
-        if stem == "snake":
-            content, links = re.subn(r'@main/assets/snake(?:-[0-9a-f]{12})?\.svg',
-                                     f"@main/assets/{target.name}", content)
-            if links != 1:
-                raise ValueError("Expected one interactive calendar link")
         source.replace(target)
         for old in ASSETS.glob(f"{stem}-*.svg"):
             if old != target and re.fullmatch(rf"{stem}-[0-9a-f]{{12}}\.svg", old.name):
@@ -279,11 +212,10 @@ def update_image_links():
 
 def github_cards():
     profile = api(f"/users/{USER}")
-    graph = calendar()
-    recent = graph.values
+    recent = calendar()
     history = {}
     for year in range(int(profile["created_at"][:4]), min(recent).year+1):
-        history.update(calendar(f"?from={year}-01-01&to={year}-12-31").values)
+        history.update(calendar(f"?from={year}-01-01&to={year}-12-31"))
     history.update(recent)
     languages = Counter()
     page = 1
@@ -297,7 +229,6 @@ def github_cards():
         page += 1
     print(max(recent), sum(recent.values()), streaks(history), languages.most_common(5))
     stats(profile, recent, history, languages)
-    snake(recent, graph.levels)
 
 if __name__ == "__main__":
     updated = False
