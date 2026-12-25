@@ -1,19 +1,70 @@
-# Priyanshu Kumar
+<p align="center">
+  <img src="https://readmes.pages.dev/text/say/Hi%2C%20I%27m%20Priyanshu%20Kumar/typing/gradient/size-48" width="572" alt="Hi, I'm Priyanshu Kumar">
+</p>
 
-**Applied AI & data science** · Delhi, India
+<p align="center">
+  <strong>Applied AI &amp; Data Science</strong> &nbsp;·&nbsp; Delhi, India
+</p>
 
-I build software that helps people ask questions in everyday language. In one project, students can ask about college policies by voice. In another, anyone with a spreadsheet can check the data and explore it through charts.
+<p align="center">
+  I build tools that let people explore spreadsheets in plain English<br>
+  and ask questions about college policies by voice.
+</p>
 
-[LinkedIn](https://www.linkedin.com/in/priyanshukumarpvt) · [Coding profile](https://codolio.com/profile/priyanshupvt) · [C++ solutions](https://github.com/priyanshukumar-001/Leetcode)
+<p align="center">
+  <a href="https://www.linkedin.com/in/priyanshukumarpvt"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="https://codolio.com/profile/priyanshupvt"><img src="https://img.shields.io/badge/Codolio-6842C2?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codolio"></a>
+  <a href="https://github.com/priyanshukumar-001/Leetcode"><img src="https://img.shields.io/badge/C%2B%2B%20solutions-242938?style=for-the-badge&logo=leetcode&logoColor=FFA116" alt="C++ solutions on LeetCode"></a>
+</p>
 
-## Selected projects
+<p align="center">
+  <img src="https://readmes.pages.dev/text/say/Tech%20stack/underline/color-9781ef/size-28" width="152" alt="Tech stack"><br>
+  <img src="https://skillicons.dev/icons?i=python,ts,cpp,react,nodejs,fastapi,git,github&perline=8" width="442" alt="Python, TypeScript, C++, React, Node.js, FastAPI, Git and GitHub">
+</p>
 
-| Project | What it does | Built with |
-| :--- | :--- | :--- |
-| [**InsightForge AI**](https://github.com/priyanshukumar-001/InsightForgeAI) | Checks spreadsheets for missing values and duplicate rows, then answers questions with calculations and interactive charts. | TypeScript, React, FastAPI, pandas |
-| [**CampusVoice AI**](https://github.com/priyanshukumar-001/CampusVoiceAI) | Finds relevant college records for a student's spoken question and reads the answer aloud. | Python, Streamlit, TF-IDF |
-| [**IPL match forecasting**](https://github.com/priyanshukumar-001/IPL-Prediction-Model-) | Uses ball-by-ball cricket data to estimate which team will win and by what margin. | Python, Jupyter |
+<p align="center">
+  <img src="https://readmes.pages.dev/text/say/Selected%20work/underline/color-9781ef/size-28" width="196" alt="Selected work">
+</p>
 
-## Research
+<table>
+<tr>
+<td width="50%" valign="top">
 
-[**Ascon-CKM**](https://github.com/priyanshukumar-001/Research-Project) collects the paper, implementation, tests, and benchmarks for a study of authenticated encryption.
+### [InsightForge AI](https://github.com/priyanshukumar-001/InsightForgeAI)
+
+Find missing values and duplicate rows in a spreadsheet, then ask questions and explore the answers in interactive charts.
+
+`TypeScript` `React` `FastAPI` `pandas`
+
+</td>
+<td width="50%" valign="top">
+
+### [CampusVoice AI](https://github.com/priyanshukumar-001/CampusVoiceAI)
+
+Ask a question out loud. The assistant searches the college knowledge base and reads the answer back.
+
+`Python` `Streamlit` `TF-IDF`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [IPL Match Forecasting](https://github.com/priyanshukumar-001/IPL-Prediction-Model-)
+
+Estimate each team's chances of winning by a narrow or wide margin using ball-by-ball cricket data.
+
+`Python` `Jupyter`
+
+</td>
+<td width="50%" valign="top">
+
+### [Ascon-CKM](https://github.com/priyanshukumar-001/Research-Project)
+
+Explore the research paper, implementation, tests and benchmarks for a study of authenticated encryption.
+
+`Research` `Python` `LaTeX`
+
+</td>
+</tr>
+</table>
